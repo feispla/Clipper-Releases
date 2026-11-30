@@ -1,49 +1,42 @@
-# VANTS Clipper — Descargas Oficiales (Windows)
+# VANTS Clipper — Official Windows Releases
 
-Repositorio público de distribución de instaladores oficiales (`.exe`), checksums `SHA256SUMS.txt` y manifiestos **WinGet** de **VANTS Clipper** ([VANTS GAMES](https://vants.cc)).
+Official public distribution repository for **VANTS Clipper** Windows installers (`VANTS-Clipper-Setup-*.exe`), `SHA256SUMS.txt` checksums, and **Windows Package Manager (WinGet)** manifests by [VANTS GAMES](https://vants.cc).
 
-> El código fuente permanece en el repositorio privado de la organización; aquí solo se publican los binarios firmados por hash SHA-256 para descarga pública, auto-actualización y WinGet.
+> Source code is maintained in a private repository under the `VANTSGAMES` organization. This public repository distributes only verified compiled Windows installers and checksums.
 
 ---
 
-## Instalación rápida en Windows (PowerShell)
+## Quick Install (Windows PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/VANTSGAMES/VANTS-Clipper-Releases/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/feispla/Clipper-Releases/main/install.ps1 | iex
 ```
 
-También puedes descargar manualmente **`VANTS-Clipper-Setup-*.exe`** desde la sección [Releases](https://github.com/VANTSGAMES/VANTS-Clipper-Releases/releases/latest) o instalar FFmpeg (requerido para conversión 9:16, Instant Replay y Editor VALORANT):
+Or download **`VANTS-Clipper-Setup-*.exe`** (Inno Setup installer) directly from [Releases](https://github.com/feispla/Clipper-Releases/releases/latest).
+
+## WinGet (Windows Package Manager)
+
+```powershell
+winget install VANTSGAMES.VANTSClipper
+```
+
+Optional dependency (FFmpeg for 9:16 vertical export, Instant Replay, and VALORANT montage editor):
 
 ```powershell
 winget install Gyan.FFmpeg
 ```
 
----
+## Key Features
 
-## Comandos principales (tras instalar)
+- **Instant Replay (F8):** anti-cheat-safe circular video buffer for competitive gaming.
+- **Medal Auto-Clipping:** local Medal API integration (`localhost:12665`).
+- **VALORANT Beat-Sync Montage Editor:** automated highlight compilation and 9:16 YouTube Shorts / TikTok export.
+- **SoundCloud Audio Mixing:** background track integration for montages.
+- **SHA-256 Verification:** every release includes `SHA256SUMS.txt` verified automatically by `install.ps1`.
 
-```powershell
-# Diagnóstico completo (GPU, FFmpeg, Instant Replay F8, Medal localhost:12665, Editor VALORANT, SoundCloud)
-VANTS-Clipper --chequeo
+## Support, License & Privacy
 
-# Instant Replay estilo Medal (pulsa F8 para guardar los últimos 30s sin afectar FPS)
-VANTS-Clipper --instant-replay --hotkey F8
-
-# Disparar evento directo a tu Medal Desktop instalado (requiere MEDAL_PUBLIC_KEY)
-VANTS-Clipper --medal-event 1 --event-name "Ace VALORANT" --duration 30 --delay-ms 5000
-
-# Editar 1 clip o crear montaje VALORANT sincronizado al beat (RGB split + flash + zoom + outro VANTS)
-VANTS-Clipper --edit-valorant "clip.mp4" --music "musica_clips\beat.mp3" --formato 16:9 --autor "@FEISS"
-VANTS-Clipper --montaje-valorant "$env:USERPROFILE\Videos\Medal\Clips" --music "musica_clips\beat.mp3" --formato 16:9 --autor "@FEISS"
-
-# Créditos SoundCloud oEmbed (sin API key)
-VANTS-Clipper --soundcloud-info "https://soundcloud.com/forss/flickermood"
-```
-
----
-
-## Ecosistema VANTS GAMES
-
-- **Web oficial:** https://vants.cc
-- **Soporte e incidencias:** https://github.com/VANTSGAMES/VANTS-Clipper-Releases/issues
-- **Privacidad:** https://vants.cc/privacidad
+- **Publisher:** VANTS GAMES ([https://vants.cc](https://vants.cc))
+- **Support / Bug Reports:** [GitHub Issues](https://github.com/feispla/Clipper-Releases/issues)
+- **Privacy Policy:** [https://vants.cc/privacidad](https://vants.cc/privacidad)
+- **License:** MIT
