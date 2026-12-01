@@ -1,0 +1,12 @@
+{
+  "name": "vants-clipper-cloud",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VANTS Clipper Cloud: almacenamiento de clips de VANTS en Cloudflare (clips.vants.cc).",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "deploy": "wrangler deploy"
+  },
+  "license": "MIT"
+}

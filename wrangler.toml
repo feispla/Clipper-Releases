@@ -1,0 +1,25 @@
+# VANTS Clipper Cloud · https://clips.vants.cc
+name = "vants-clipper-cloud"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+routes = [{ pattern = "clips.vants.cc", custom_domain = true }]
+
+# Mismo almacén que vants-integraciones: la web, YouTube y "Mis clips" ven estos clips sin cambios.
+[[kv_namespaces]]
+binding = "CLIPS_KV"
+id = "41ab2fde4424430c9702509ed3b4236f"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vants-db"
+database_id = "11e5d82c-307b-44ba-9682-501d8df593d3"
+
+# Identidad: el token VANTS se valida en vants-integraciones (http://interno/quien, sin ruta pública).
+[[services]]
+binding = "INT"
+service = "vants-integraciones"
+
+[observability]
+enabled = true
