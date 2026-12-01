@@ -14,7 +14,7 @@ Almacenamiento oficial de los clips de **VANTS Clipper** y **VANTS PC** en Cloud
 | `PUT` | `/v1/clips/:id/mini` | Subir la miniatura |
 | `GET` | `/v1/clips` | Tus clips |
 | `DELETE` | `/v1/clips/:id` | Borrar un clip tuyo |
-| `GET`/`HEAD` | `/v1/archivo/:id` | Vídeo (público si el clip es público) |
+| `GET`/`HEAD` | `/v1/archivo/:id` | Vídeo (enlace no listado: id aleatorio de 128 bits) |
 | `GET` | `/v1/mini/:id` | Miniatura |
 
 Límite: 30 subidas al día por cuenta. Todas las rutas `/v1/clips` requieren `Authorization: Bearer <token VANTS>`.

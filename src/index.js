@@ -37,6 +37,7 @@ function cors(req) {
   };
 }
 
+const decodificar = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 const json = (o, status = 200, extra = {}) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...extra } });
 
 /** Identidad del token VANTS (vía vants-integraciones). */
@@ -97,6 +98,7 @@ export async function servirVideo(req, env, id) {
     'cache-control': 'public, max-age=604800, immutable', 'x-content-type-options': 'nosniff',
   };
   if (parcial) cab['content-range'] = `bytes ${ini}-${fin}/${total}`;
+  if (req.method === 'HEAD') return new Response(null, { status: parcial ? 206 : 200, headers: cab });
   const primera = Math.floor(ini / TROZO), ultima = Math.floor(fin / TROZO);
   const { readable, writable } = new TransformStream();
   (async () => {
@@ -163,7 +165,7 @@ export async function rutas(req, env, url) {
     const dur = Math.max(0, Math.min(3600, parseInt(q('dur', 'x-clip-dur'), 10) || 0));
     await env.CLIPS_KV.put('m:' + id, JSON.stringify({ mime: EXT_MIME[ext], size: r.total, partes: r.partes, dur, origen: txt(url.searchParams.get('origen'), 20) || 'cloud' }));
     const video = BASE + '/v1/archivo/' + id;
-    const titulo = txt(decodeURIComponent(q('titulo', 'x-clip-titulo') || ''), 100) || 'Clip';
+    const titulo = txt(decodificar(q('titulo', 'x-clip-titulo') || ''), 100) || 'Clip';
     const publico = String(q('publico', 'x-clip-publico') ?? '1') === '0' ? 0 : 1;
     await env.DB.prepare(
       "INSERT INTO integ_clips (id, auth0_sub, nick, url, plataforma, embed, miniatura, titulo, juego, publico, video) VALUES (?, ?, ?, ?, 'subido', NULL, NULL, ?, ?, ?, ?)"

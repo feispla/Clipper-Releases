@@ -79,3 +79,15 @@ test('rechaza formatos no admitidos y CORS solo para vants.cc y el launcher', as
   const lan = await worker.fetch(new Request('https://clips.vants.cc/v1/clips', { method: 'OPTIONS', headers: { origin: 'file://' } }), e);
   assert.equal(lan.headers.get('access-control-allow-origin'), 'file://');
 });
+
+test('título con % suelto no rompe la subida y HEAD no devuelve cuerpo', async () => {
+  const e = env();
+  const r = await worker.fetch(new Request('https://clips.vants.cc/v1/clips', { method: 'PUT', headers: { authorization: 'Bearer bueno', 'content-type': 'video/mp4', 'x-clip-titulo': '100% clutch' }, body: new Uint8Array(30) }), e);
+  const j = await r.json();
+  assert.equal(r.status, 200, JSON.stringify(j));
+  assert.equal(e.DB.filas[0].titulo, '100% clutch');
+  const h = await servirVideo(new Request('https://x', { method: 'HEAD' }), e, j.id);
+  assert.equal(h.status, 200);
+  assert.equal(h.headers.get('content-length'), '30');
+  assert.equal(h.body, null);
+});
