@@ -1,0 +1,25 @@
+# VANTS Clipper · Web · https://clipper.vants.cc
+name = "vants-clipper-web"
+main = "worker/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+routes = [{ pattern = "clipper.vants.cc", custom_domain = true }]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+# Proxy de mismo origen (sin CORS) hacia los Workers de VANTS.
+[[services]]
+binding = "INT"
+service = "vants-integraciones"
+
+[[services]]
+binding = "CLIPS"
+service = "vants-clipper-cloud"
+
+[observability]
+enabled = true
