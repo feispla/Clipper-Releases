@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Saira Condensed"; font-weight: 700; font-display: swap; src: url("/fonts/saira-condensed-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Saira Condensed"; font-weight: 800; font-display: swap; src: url("/fonts/saira-condensed-latin-800-normal.woff2") format("woff2"); }
+
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: "Saira Condensed", "Arial Narrow", sans-serif;
+
+  --color-bg: #07070a;
+  --color-carbon: #0d0d12;
+  --color-card: #121219;
+  --color-raise: #191922;
+  --color-line: #24242f;
+  --color-ink: #f2f2f5;
+  --color-muted: #a9abb8;
+  --color-dim: #6f7282;
+  --color-red: #ff0d2e;
+  --color-red-hover: #ff2946;
+  --color-red-soft: rgba(255, 13, 46, 0.14);
+  --color-violet: #a78bfa;
+  --color-green: #2ee58d;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-bg font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display tracking-wide text-white uppercase; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-red; }
+  ::selection { @apply bg-red text-white; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-6; }
+  .eyebrow { @apply mb-3 flex items-center gap-2 text-[12px] font-semibold tracking-[0.18em] text-red uppercase before:h-px before:w-6 before:bg-red; }
+  .heading { @apply text-[clamp(32px,5vw,56px)] leading-[0.95] font-extrabold; }
+  .sub { @apply mt-4 max-w-[640px] text-[17px] leading-relaxed text-muted; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-red px-5 py-3 font-semibold text-white no-underline transition hover:bg-red-hover disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-card px-5 py-3 font-semibold text-ink no-underline transition hover:border-dim; }
+  .card { @apply rounded-2xl border border-line bg-card; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-raise px-2.5 py-1 text-[11px] font-semibold tracking-wider text-muted uppercase; }
+  .input { @apply min-h-11 w-full rounded-xl border border-line bg-carbon px-4 py-2.5 text-ink placeholder:text-dim focus:border-red focus:outline-none; }
+  .kbd { @apply rounded-md border border-line border-b-2 bg-raise px-2 py-0.5 font-mono text-[13px] text-white; }
+}
